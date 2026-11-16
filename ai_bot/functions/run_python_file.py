@@ -27,8 +27,14 @@ def run_python_file(
             text=True,
             cwd=d,
         )
+
         if result.returncode != 0:
-            return f'Error: Script "{file_path}" failed with code {result.returncode}: {result.stderr}'
-        return f'Successfully ran "{file_path}": {result.stdout}'
+            return f'Process failed with code {result.returncode}: {result.stderr}'
+        if not result.stdout and result.stderr:
+            return f'No output produced'
+        
+        return f'STDOUT: {result.stdout} STDERR: {result.stderr}'
+
+
     except Exception as e:
-        return f'Error: {e}'
+        return f"Error: executing Python file: {e}"
