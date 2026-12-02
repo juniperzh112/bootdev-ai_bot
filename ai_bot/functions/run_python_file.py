@@ -30,7 +30,7 @@ def run_python_file(
 
         if result.returncode != 0:
             return f'Process failed with code {result.returncode}: {result.stderr}'
-        if not result.stdout and result.stderr:
+        if not result.stdout and not result.stderr:
             return f'No output produced'
         
         return f'STDOUT: {result.stdout} STDERR: {result.stderr}'
@@ -38,3 +38,28 @@ def run_python_file(
 
     except Exception as e:
         return f"Error: executing Python file: {e}"
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Executes a Python file in the specified directory with given arguments, and returns the output or error messages.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the Python file to execute, relative to the working directory"
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Arguments to pass to the Python file"
+                }
+            },
+            "required": ["file_path"]
+        }
+    },
+}
